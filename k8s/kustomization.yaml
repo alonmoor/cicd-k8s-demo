@@ -10,4 +10,4 @@ resources:
 images:
 - name: alonmor2/demo-app
   newName: alonmor2/demo-app
-  newTag: d557a82
+  newTag: 31b160f
