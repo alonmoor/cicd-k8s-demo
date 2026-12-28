@@ -7,7 +7,7 @@ VERSION = os.getenv("APP_VERSION", "dev")
 
 @app.route("/")
 def index():
-    return jsonify(message="Hello from Kubernetes CI/CD - v2", version=VERSION)
+    return jsonify(message="Hello from Kubernetes CI/CD - v3", version=VERSION)
 
 
 @app.route("/healthz")
