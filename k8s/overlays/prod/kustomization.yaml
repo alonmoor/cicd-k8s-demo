@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: demo-app-prod
+resources:
+  - ../../base
+  - pdb.yaml
+replicas:
+  - name: demo-app
+    count: 2
+images:
+  - name: alonmor2/demo-app
+    newTag: fcf7859
