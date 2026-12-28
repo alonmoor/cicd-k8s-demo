@@ -25,6 +25,8 @@ spec:
           labelSelector:
             matchLabels:
               app: demo-app
+          matchLabelKeys:
+            - pod-template-hash
       containers:
         - name: demo-app
           image: alonmor2/demo-app   # the tag is set by kustomization.yaml

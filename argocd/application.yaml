@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/alon-gitops-lab/cicd-k8s-demo.git
+    repoURL: https://github.com/alonmoor/cicd-k8s-demo.git
     targetRevision: main
     path: k8s
   destination:
