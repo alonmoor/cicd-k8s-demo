@@ -18,6 +18,13 @@ spec:
       labels:
         app: demo-app
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: demo-app
       containers:
         - name: demo-app
           image: alonmor2/demo-app   # the tag is set by kustomization.yaml
