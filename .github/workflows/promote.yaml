@@ -43,7 +43,7 @@ jobs:
 
       - name: Set prod tag
         run: |
-          sed -i "s/^\(\s*newTag:\).*/\1 $TAG/" k8s/overlays/prod/kustomization.yaml
+          sed -i "s/^\(\s*newTag:\).*/\1 \"$TAG\"/" k8s/overlays/prod/kustomization.yaml
           grep -n newTag k8s/overlays/prod/kustomization.yaml
 
       - name: Commit and push
