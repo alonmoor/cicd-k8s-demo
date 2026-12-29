@@ -32,7 +32,7 @@ jobs:
 
       - name: Verify tag is the one running in dev
         run: |
-          DEV_TAG=$(grep -E '^\s*newTag:' k8s/overlays/dev/kustomization.yaml | awk '{print $2}')
+          DEV_TAG=$(grep -E '^\s*newTag:' k8s/overlays/dev/kustomization.yaml | awk '{print $2}' | tr -d '"')
           echo "dev=$DEV_TAG requested=$TAG"
           if [ "$DEV_TAG" != "$TAG" ]; then
             echo "::error::Requested tag is not the one deployed to dev"; exit 1
