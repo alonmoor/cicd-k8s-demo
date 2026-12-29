@@ -1,0 +1,56 @@
+name: Promote to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to promote (must be the one running in dev)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-main
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate tag format
+        run: |
+          if ! echo "$TAG" | grep -Eq '^[0-9a-f]{7}$'; then
+            echo "::error::Tag must be 7 hex characters (short SHA)"; exit 1
+          fi
+
+      - name: Verify tag is the one running in dev
+        run: |
+          DEV_TAG=$(grep -E '^\s*newTag:' k8s/overlays/dev/kustomization.yaml | awk '{print $2}')
+          echo "dev=$DEV_TAG requested=$TAG"
+          if [ "$DEV_TAG" != "$TAG" ]; then
+            echo "::error::Requested tag is not the one deployed to dev"; exit 1
+          fi
+
+      - name: Verify image exists in registry
+        run: docker manifest inspect alonmor2/demo-app:$TAG > /dev/null
+
+      - name: Set prod tag
+        run: |
+          sed -i "s/^\(\s*newTag:\).*/\1 $TAG/" k8s/overlays/prod/kustomization.yaml
+          grep -n newTag k8s/overlays/prod/kustomization.yaml
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add k8s/overlays/prod/kustomization.yaml
+          git commit -m "promote: prod -> $TAG [skip ci]" || { echo "No changes"; exit 0; }
+          git pull --rebase
+          git push
