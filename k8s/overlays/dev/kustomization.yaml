@@ -8,4 +8,4 @@ replicas:
     count: 1
 images:
   - name: alonmor2/demo-app
-    newTag: "3169599"
+    newTag: "dfc53d7"
