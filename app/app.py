@@ -12,7 +12,7 @@ def index():
 
 @app.route("/healthz")
 def healthz():
-    return "ok", 200
+    return "broken", 500
 
 
 if __name__ == "__main__":
