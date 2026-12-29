@@ -9,4 +9,4 @@ replicas:
     count: 2
 images:
   - name: alonmor2/demo-app
-    newTag: fcf7859
+    newTag: 21d9469
