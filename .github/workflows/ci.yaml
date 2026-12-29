@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Set new image tag
         run: |
-          sed -i "s/^\(\s*newTag:\).*/\1 ${{ needs.build-and-push.outputs.tag }}/" k8s/overlays/dev/kustomization.yaml
+          sed -i "s/^\(\s*newTag:\).*/\1 \"${{ needs.build-and-push.outputs.tag }}\"/" k8s/overlays/dev/kustomization.yaml
           grep -n newTag k8s/overlays/dev/kustomization.yaml
       - name: Commit and push
         run: |
