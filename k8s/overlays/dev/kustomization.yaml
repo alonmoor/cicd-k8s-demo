@@ -4,6 +4,7 @@ namespace: demo-app-dev
 resources:
   - ../../base
   - hpa.yaml
+  - hpa.yaml
 replicas:
   - name: demo-app
     count: 1
